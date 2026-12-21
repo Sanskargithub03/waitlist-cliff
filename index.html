@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Waitlist Cliff</title>
+<meta name="claude:search" content="A product case study proposing Backup Lock for ixigo Trains: a bus seat held behind risky waitlisted train tickets that would otherwise be auto-cancelled at chart time. It moves from problem to solution with a departure board, a flipping e-ticket card, an opportunity tree, a 2x2 market map, ixigo-style phone mockups of the booking flow, a decision simulator and an editable sizing calculator. Railway signboard styling with ixigo orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="The Waitlist Cliff · ixigo case study by Sanskar Yede">
+<meta property="og:description" content="3.39 crore waitlisted tickets. Zero trips. A product case study proposing Backup Lock for ixigo Trains.">
+</head>
+<body>
+
+<nav class="route" aria-label="Case study sections">
+  <div class="w">
+    <a class="brand" href="#top"><span class="ixw">ixigo</span><span><b>Backup Lock</b>Product case study</span></a>
+    <div class="line">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="stops" id="stops">
+        <a href="#problem"><span>Problem</span></a><a href="#users"><span>Users</span></a><a href="#roots"><span>Why</span></a><a href="#gap"><span>Gap</span></a><a href="#solution"><span>Solution</span></a><a href="#flow"><span>In ixigo</span></a><a href="#demo"><span>Demo</span></a><a href="#sim"><span>Try it</span></a><a href="#test"><span>Risks</span></a><a href="#size"><span>Sizing</span></a><a href="#ahead"><span>Roadmap</span></a>
+      </div>
+    </div>
+    <span class="here" id="here">Overview</span>
+    <div class="me"><b>Sanskar Yede</b>Aspiring AI PM</div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="w hg">
+    <div>
+      <div class="pill2"><span class="ixw">ixigo</span><em>Product strategy · Self-initiated</em></div>
+      <h1>India books the ticket.<br>The waitlist cancels the <span class="u">trip.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 50 2, 120 3, 197 8" fill="none" stroke="#FC790D" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">3.39 crore passengers couldn't travel in FY26 because their waitlisted tickets were auto-cancelled at chart time. Today's apps tell them the <b>odds</b>, or refund them in <b>coupons</b>. Nobody gets them there. This case study designs ixigo's next bet: <b style="color:var(--ixd)">getting the waitlisted traveller to their destination.</b></p>
+      <div class="cta"><a class="btn o" href="#demo">▶ Try the live demo</a><a class="btn" href="#problem">Start with the problem ↓</a></div>
+      <a class="prdc" href="https://drive.google.com/file/d/1yWMYiVT3pL6QLi8n3n_yO9CaRT3igt0w/view" target="_blank" rel="noopener"><span class="pi2">PRD</span><span><b>Read the full PRD</b><small>Requirements, flows, metrics, risks and rollout · Google Drive</small></span><i>↗</i></a>
+      <div class="chips">
+        <div><b>3.39 cr</b><span>couldn't travel, FY26 (RTI)</span></div>
+        <div><b>~92,900</b><span>stranded every day</span></div>
+        <div><b>2×</b><span>growth since FY22</span></div>
+        <div><b>8 PM</b><span>the night before: chart for morning trains</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <span class="hnote hn1">the most anxious screen in India ↘</span>
+      <div class="tcard" id="tcard" tabindex="0" role="button" aria-pressed="false" aria-label="Sadgi's e-ticket. Flip to see trip details">
+        <div class="fl">
+          <div class="fc fr">
+            <div class="tc1"><b>ixigo trains</b><span>PNR 84•••••921</span></div>
+            <div class="tcr"><div><b>NGP</b><span>Nagpur · 22:10</span></div><i></i><div style="text-align:right"><b>PUNE</b><span>Pune · 13:15</span></div></div>
+            <div class="tcn">Sadgi</div>
+            <div class="tcb"><small>SLEEPER · THU 30 OCT · CHART IN 19H</small><b>WL 21</b></div>
+          </div>
+          <div class="fc bk">
+            <div class="tc1"><b>Trip details</b><span>with Backup Lock</span></div>
+            <dl class="bkd">
+              <dt>Passenger</dt><dd>Sadgi, 20</dd>
+              <dt>Train</dt><dd>12xx5 · Sleeper · 22:10</dd>
+              <dt>Status</dt><dd>WL 21 · 38% chance</dd>
+              <dt>Chart</dt><dd>Wed 29 Oct, 8 PM</dd>
+              <dt>Backup</dt><dd class="ok">Bus seat 14 held</dd>
+            </dl>
+            <div class="bkf">either way, she's going ✓</div>
+          </div>
+        </div>
+      </div>
+      <span class="hnote hn2">refresh. refresh. refresh.</span>
+      <span class="flipme">↻ Hover or tap to flip</span>
+    </div>
+  </div>
+</header>
+
+
+<section class="band" id="problem">
+  <div class="w">
+    <div class="stn"><span>Problem</span><i>01</i></div>
+    <h2>The ticket is cheap. <span style="color:var(--red)">The failure is expensive.</span></h2>
+    <p class="lead">The number of people who bought a ticket and still couldn't travel has doubled in four years. And it lands on the travellers who can least absorb it.</p>
+    <div class="sc">
+      <div>
+        <div class="mega">3.39<small>crore</small></div>
+        <p class="lead" style="margin-top:14px">passengers in FY 2025-26 held a waitlisted ticket that never confirmed, according to RTI data reported in the press. That's about <b>92,900 people a day</b>.</p>
+        <div class="tick"><span>Since you opened this page,</span><b id="cnt">0</b><span>more people have lost their trip.</span></div>
+        <p class="sm" style="margin-top:6px">At the FY26 average rate of about 1.07 per second.</p>
+      </div>
+      <div>
+        <div class="board" role="img" aria-label="Departure board showing a waitlisted ticket being cancelled at chart time">
+          <div class="bh"><b><span>प्रस्थान</span>DEPARTURES</b><small>CHART NIGHT · 20:00</small></div>
+          <table class="bt">
+            <thead><tr><th>TRAIN</th><th>TO</th><th class="hx">DEP</th><th>STATUS</th></tr></thead>
+            <tbody>
+              <tr><td>12xx1</td><td>PUNE</td><td class="hx">21:40</td><td class="st">CNF</td></tr>
+              <tr class="me2"><td>12xx5</td><td>PUNE</td><td class="hx">22:10</td><td class="wl" id="flap">WL 21</td></tr>
+              <tr><td>11xx3</td><td>MUMBAI</td><td class="hx">23:05</td><td class="st">RAC 4</td></tr>
+              <tr><td>12xx9</td><td>PATNA</td><td class="hx">23:50</td><td class="wl">WL 88</td></tr>
+            </tbody>
+          </table>
+          <div class="bf"><span>PNR · 84•••••921</span><b id="bstat">AWAITING CHART</b></div>
+        </div>
+        <p class="sm" style="margin-top:10px;text-align:center">Illustrative board: what chart night looks like for Sadgi's ticket.</p>
+      </div>
+    </div>
+    <div class="pr2">
+      <div class="card">
+        <h3 style="font-size:24px">And it's getting worse</h3>
+        <p class="sm" style="margin:4px 0 16px">Crore passengers unable to travel, by financial year (RTI replies). FY24 and FY25: no comparable figure found.</p>
+        <div class="yrs">
+          <div class="yr"><span>FY22</span><div class="t"><i style="width:48.7%"></i></div><b>1.65</b></div>
+          <div class="yr"><span>FY23</span><div class="t"><i style="width:79.6%"></i></div><b>2.70</b></div>
+          <div class="yr"><span>FY26</span><div class="t"><i style="width:100%"></i></div><b>3.39</b></div>
+        </div>
+        <p class="cap2">≈ 64 people every minute. more than one every second.</p>
+      </div>
+      <div class="facts">
+        <div class="card"><h3>Status known the night before</h3><p>Morning trains chart by 8 PM the previous day; others at least 10 hours before departure.</p></div>
+        <div class="card"><h3>Then auto-cancelled</h3><p>Still fully waitlisted? You can't board. Refund comes minus ₹60 clerkage per passenger.</p></div>
+        <div class="card"><h3>Cheapest classes hit hardest</h3><p>Sleeper and 3AC see the most auto-cancellations.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="users">
+  <div class="w">
+    <div class="stn"><span>Users</span><i>02</i></div>
+    <h2 style="color:#fff">Who it hurts, and where it hurts</h2>
+    <p class="lead">Sleeper and 3AC travellers on long routes in peak season. Sadgi is a composite persona drawn from these patterns, to be replaced with interview findings.</p>
+    <div class="ug">
+      <div>
+      <div class="tflip" id="tflip" tabindex="0" role="button" aria-pressed="false" aria-label="Sadgi's persona ticket. Flip to see what she needs">
+        <div class="tin">
+      <div class="tkt tf">
+          <h3>Sadgi, 20</h3>
+          <span>3rd-year engineering student</span>
+          <dl><dt>Route</dt><dd>Nagpur → Pune</dd><dt>Trip</dt><dd>Diwali at home, then an internship interview</dd><dt>Class</dt><dd>Sleeper · ₹605</dd><dt>Budget</dt><dd>Tight. Flights are out.</dd></dl>
+          <hr>
+          <dl><dt>Status</dt><dd>WL 21 · 5 days to chart</dd><dt>Plan B</dt><dd>None</dd></dl>
+        </div>
+          <div class="tkt tb">
+            <h3>What Sadgi needs</h3>
+            <span>Not a better prediction. A plan.</span>
+            <dl><dt>Before</dt><dd>Know <i>when</i> to give up on the train</dd><dt>By chart</dt><dd>A plan B that isn't sold out</dd><dt>At worst</dt><dd>A trip, not a refund</dd></dl>
+            <hr>
+            <dl><dt>With ixigo</dt><dd class="okb">Backup Lock · bus seat 14 held</dd><dt>Outcome</dt><dd>She reaches Pune either way</dd></dl>
+          </div>
+        </div>
+      </div>
+      <p class="fliph">↻ Hover or tap the ticket</p>
+      </div>
+      <div>
+        <div class="pains">
+          <div class="pn"><small>WHILE WAITING</small><h3>Odds without a plan</h3><p>Prediction apps show a %, but not what to do with it or by when.</p></div>
+          <div class="pn"><small>CHART NIGHT</small><h3>Information comes late</h3><p>Status is final only by 8 PM the night before, or 10 hours ahead.</p></div>
+          <div class="pn"><small>AFTER CANCELLATION</small><h3>No affordable plan B</h3><p>On peak routes, cheap bus seats are gone by the time the chart is out.</p></div>
+          <div class="pn"><small>WHAT SHE GETS</small><h3>Money, not a trip</h3><p>A refund minus ₹60 clerkage, or a coupon for a future journey.</p></div>
+        </div>
+        <div class="segs">
+          <div class="sg"><b>Students</b><span>Festivals and semester breaks</span></div>
+          <div class="sg"><b>Migrant workers</b><span>Long routes, sleeper class</span></div>
+          <div class="sg"><b>Families</b><span>3–5 seats together</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roots">
+  <div class="w">
+    <div class="stn"><span>Why it happens</span><i>03</i></div>
+    <h2>The waitlist is a capacity problem. <span style="color:var(--mut)">The cancelled trip is a decision problem.</span></h2>
+    <p class="lead">No app can add trains. But the trip fails for reasons an app <b>can</b> fix. Mapped as an opportunity solution tree: one outcome, the user needs underneath it, and a bet and a cheap test for each.</p>
+    <div class="ost">
+      <div class="out"><small>Outcome</small><b>More waitlisted travellers reach their destination</b></div>
+      <div class="bus"></div>
+      <div class="cols">
+        <div class="col"><div class="nd op"><small>Need</small>"I don't know when to give up on the train."</div><div class="nd so"><small>Bet</small>Odds → Decision: a deadline, not a %</div><div class="nd ex"><small>Test</small>A/B: deadline cards vs plain percentages</div></div>
+        <div class="col"><div class="nd op"><small>Need</small>"By chart night, plan B is sold out or expensive."</div><div class="nd so"><small>Bet</small>Backup Lock: a pre-held bus seat</div><div class="nd ex"><small>Test</small>Track bus fares and seats on 3 routes; call operators</div></div>
+        <div class="col"><div class="nd op"><small>Need</small>"Other trains had seats, but I couldn't switch in time."</div><div class="nd so"><small>Bet</small>Smart VIKALP: switch before the chart</div><div class="nd ex"><small>Test</small>Count empty berths on alternate trains</div></div>
+        <div class="col"><div class="nd op"><small>Need</small>"Four of us can't split up across buses."</div><div class="nd so"><small>Bet</small>Group backup: all-or-nothing holds</div><div class="nd ex"><small>Test</small>Interview 5 families who travel at Diwali</div></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--sign);border:2px solid var(--ink)"></i>User need</span><span><i style="background:#FFF1E4;border:2px solid var(--ix)"></i>Solution bet</span><span><i style="border:2px dashed #A9A59A"></i>Cheapest test</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gap" style="background:#EFEDE6">
+  <div class="w">
+    <div class="stn"><span>The gap</span><i>04</i></div>
+    <h2>Everyone shows up too late, or with the wrong thing</h2>
+    <p class="lead">Plot what exists by <b>when it helps</b> and <b>what it gives you</b>. One corner is empty: something that works before the chart and actually gets you on the road.</p>
+    <div class="mtx">
+      <div class="ya"><span>Gives info or money</span><span>Gives you a trip</span></div>
+      <div class="plot">
+        <div class="qd win">Before chart · gets you there</div><div class="qd">After chart · gets you there</div>
+        <div class="qd">Before chart · info only</div><div class="qd">After chart · money back</div>
+        <div class="dot" style="left:24%;top:74%"><i></i><b>Waitlist prediction</b><span>ConfirmTkt, ixigo, redBus: a % from past PNRs</span></div>
+        <div class="dot" style="left:42%;top:58%"><i></i><b>Earlier charts</b><span>Railways: status known the evening before</span></div>
+        <div class="dot" style="left:72%;top:36%"><i></i><b>VIKALP</b><span>Alternate train, only after you're still WL at charting</span></div>
+        <div class="dot" style="left:78%;top:78%"><i></i><b>Alternate Travel Plan</b><span>ixigo: fare back plus a coupon (formerly Travel Guarantee)</span></div>
+        <div class="dot us" style="left:23%;top:26%"><i></i><b>Backup Lock</b><span>this case study</span></div>
+      </div>
+      <div class="xa"><span>← Helps before chart night</span><span>Helps after →</span></div>
+    </div>
+    <div class="quote2"><h3>ixigo refunds your trip. <span style="color:var(--ix)">Nobody saves it.</span></h3><p>The waitlisted traveller doesn't need a percentage or a coupon. They need the right decision, made early enough that it's still cheap.</p></div>
+  </div>
+</section>
+
+<section class="band sol" id="solution">
+  <div class="w">
+    <div class="stn ix"><span>Solution</span><i>05</i></div>
+    <h2>From "will it confirm?" to <span style="color:var(--ix)">"you'll get there."</span></h2>
+    <p class="lead">One hero feature, one that makes it smarter, and one that changes the system. Ordered by how much they need from partners.</p>
+    <div class="pil">
+      <div class="pi"><span class="tg">P0 · AI layer</span><h3>Odds → Decision</h3><p class="hd">a percentage isn't a plan. a deadline is.</p><p>Turns the confirmation % into a decision with a deadline: wait, lock a backup, or book the bus now.</p><ul><li>Calibrated odds per PNR</li><li>"Decide by" deadline per route</li><li>Alerts only on big swings</li></ul></div>
+      <div class="pi hero2"><span class="tg">P1 · Hero feature</span><h3>Backup Lock</h3><p class="hd">keep your train. hold a bus. pay only for certainty.</p><p>For a small fee, ixigo holds a bus seat behind a high-risk waitlisted ticket. Released if the train confirms; booked instantly if it doesn't.</p><ul><li>Offered right after a WL booking</li><li>Pooled holds with bus operators</li><li>Price lock on lower-risk trips</li></ul></div>
+      <div class="pi"><span class="tg">P2 · Policy proposal</span><h3>Smart VIKALP</h3><p class="hd">the alternate train, chosen before it's too late.</p><p>Let travellers switch to an alternate train before the chart, from nearby stations, with an editable list.</p><ul><li>Needs IRCTC / CRIS</li><li>Pitched with pilot data</li><li>Plus group backup for families</li></ul></div>
+    </div>
+    <div class="fit">
+      <h3>Where it fits in ixigo's waitlist add-ons</h3>
+      <div class="fr3">
+        <div class="fx"><small>EXISTS</small><b>Assured</b><p>Full fare back if <i>you</i> cancel.</p></div>
+        <div class="fx"><small>EXISTS</small><b>Alternate Travel Plan</b><p>Money back plus a coupon if the <i>ticket</i> stays WL.</p></div>
+        <div class="fx new"><small>NEW · THIS CASE STUDY</small><b>Backup Lock</b><p>A real seat on a bus if the ticket stays WL. <b>The trip survives.</b></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band flw" id="flow">
+  <div class="w">
+    <div class="stn ix"><span>Inside ixigo</span><i>06</i></div>
+    <h2>How Backup Lock works in the ixigo booking flow</h2>
+    <p class="lead">Built on patterns ixigo already uses: the green WL tiles with "Confirm or 3X Refund", the add-on chips under each class, and the post-search popup. Backup Lock slots in <b>right after a waitlisted booking</b>, when worry is highest.</p>
+    <div class="pline" id="pline">
+      <button type="button" class="on" data-i="0">1 Search</button><i>→</i><button type="button" data-i="1">2 Popup after booking</button><i>→</i><button type="button" data-i="2">3 Pick a bus</button><i>→</i><button type="button" data-i="3">4 Trip page</button><i>→</i><button type="button" data-i="4">5 Chart night</button>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Backup Lock flow screens">
+
+      <div class="st5">
+        <div class="phone"><div class="scr"><div class="notch"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="apph"><span>←</span><div class="bx"><b>NGP Nagpur → PUNE Pune Jn</b>30 Oct, Thu</div></div>
+          <div class="dates"><span>Wed 29<em>Filling fast</em></span><span class="a">Thu 30<em>Few seats</em></span><span>Fri 31<em>Filling fast</em></span></div>
+          <div class="trn">
+            <div class="nm"><span>12xx5 Pune Express</span><span>★ 4.1</span></div>
+            <div class="tm"><b>22:10</b> NGP — 15h 05m — <b>13:15</b> PUNE</div>
+            <div class="tiles">
+              <div><div class="tl2 am"><div class="r1"><span>SL</span><span>₹605</span></div><div class="wl">WL 21</div><div class="sub">38% chance</div></div><div class="chip o">🚌 Add backup · ₹29</div></div>
+              <div><div class="tl2"><div class="r1"><span>3A</span><span>₹1,580</span></div><div class="wl">WL 4</div><div class="sub">Confirm or 3X Refund</div></div><div class="chip g">Alternate Seat ₹1,580</div></div>
+            </div>
+          </div>
+          <div class="trn" style="opacity:.55"><div class="nm"><span>11xx3 Maharashtra Exp</span><span>★ 3.8</span></div><div class="tm"><b>10:45</b> NGP — 16h 40m — <b>03:25</b> PUNE</div></div>
+        </div></div>
+        <div class="cap"><small>Step 1</small><b>Risk and a backup, right on the class tile</b><span>High-risk WL tickets show the chance and a Backup Lock chip, next to ixigo's existing add-ons.</span></div>
+      </div>
+
+      <div class="st5">
+        <div class="phone"><div class="scr"><div class="notch"></div>
+          <div class="sbar"><span>9:44</span><span>●●● ▮</span></div>
+          <div class="succ"><b style="color:#238C46">✓ Booking successful</b><div style="font-size:11px;margin-top:3px">PNR 84•••••921 · Sleeper · WL 21</div></div>
+          <div class="succ" style="height:120px"></div>
+          <div class="dim"></div>
+          <div class="mod">
+            <div class="ic">🚌</div>
+            <h4>Your ticket is waitlisted. Want a backup?</h4>
+            <p>WL 21 has a <b>38% chance</b>. On Diwali week, buses on this route usually sell out before chart night.</p>
+            <div class="opt"><div class="rw"><span>AC Sleeper bus · Thu 22:30</span><span>₹29</span></div><div style="font-size:10.5px;color:#666;margin-top:2px">Seat held at ₹1,350 · Nagpur → Pune</div></div>
+            <div class="btns"><span class="b1">Not now</span><span class="b2">Lock my backup</span></div>
+            <div class="tip"><b>QUICK TIP</b>Train confirms? The bus is released automatically. You only pay ₹29.</div>
+          </div>
+        </div></div>
+        <div class="cap"><small>Step 2</small><b>A popup at peak worry</b><span>Same pattern as ixigo's "Secure my trip" popup, shown only when odds are uncertain and the route is at risk.</span></div>
+      </div>
+
+      <div class="st5">
+        <div class="phone"><div class="scr"><div class="notch"></div>
+          <div class="sbar"><span>9:45</span><span>●●● ▮</span></div>
+          <div class="apph"><span>←</span><div class="bx"><b>Choose your backup bus</b>Thu 30 Oct · 1 seat</div></div>
+          <div class="dim" style="top:96px;background:#0003"></div>
+          <div class="sheet">
+            <h4>Backup buses for Nagpur → Pune</h4>
+            <div class="bus sel"><div class="rw"><span>AC Sleeper · 22:30 → 10:45</span><span>₹1,350</span></div><div class="mu">Pickup: Wardha Rd · 6 seats in pool <span class="tagx">Best match</span></div></div>
+            <div class="bus"><div class="rw"><span>Non-AC Sleeper · 21:00 → 09:30</span><span>₹980</span></div><div class="mu">Pickup: Sitabuldi · 4 seats in pool <span class="tagx">Cheapest</span></div></div>
+            <div class="bus"><div class="rw"><span>AC Seater · 23:15 → 11:20</span><span>₹1,120</span></div><div class="mu">Pickup: Ganeshpeth · 3 seats in pool</div></div>
+            <div style="font-size:10.5px;color:#555;background:#F2F3F5;border-radius:8px;padding:7px 9px">Bus fare is charged <b>only if</b> your train stays waitlisted at chart. Locked price won't change.</div>
+            <div class="pay"><div><span style="font-size:10.5px;color:#666">Pay now</span><br><b>₹29</b></div><span class="cta2">Confirm Backup Lock</span></div>
+          </div>
+        </div></div>
+        <div class="cap"><small>Step 3</small><b>Pick a bus, pay only for the lock</b><span>Options come from ixigo's bus inventory (AbhiBus). The fare is charged only if the backup is needed.</span></div>
+      </div>
+
+      <div class="st5">
+        <div class="phone"><div class="scr"><div class="notch"></div>
+          <div class="sbar"><span>14:20</span><span>●●● ▮</span></div>
+          <div class="apph"><span>←</span><div class="bx"><b>Trip details</b>NGP → PUNE · Thu 30 Oct</div></div>
+          <div class="sect"><div style="display:flex;justify-content:space-between"><span>🚆 Train · Sleeper</span><b>WL 9</b></div><div class="meter"><i style="width:57%"></i></div><div style="font-size:10.5px;color:#666;margin-top:4px">57% chance · moved 12 places</div></div>
+          <div class="sect" style="border-color:#9ED3AE;background:#F0FAF3"><div style="display:flex;justify-content:space-between"><span>🚌 Backup bus</span><b style="color:#238C46">Locked</b></div><div style="font-size:10.5px;color:#555;margin-top:3px">AC Sleeper · 22:30 · seat 14 · ₹1,350</div></div>
+          <div class="sect"><b style="font-size:11.5px">What happens next</b>
+            <ul class="tline"><li>Booked train · WL 21</li><li>Backup Lock · ₹29 paid</li><li class="p">Chart · Wed 29 Oct, 8 PM</li><li class="p">Travel · Thu 30 Oct</li></ul>
+          </div>
+          <div style="font-size:10.5px;color:#666;text-align:center;padding:0 12px">If your odds cross 95%, we release the bus early so it can be resold.</div>
+        </div></div>
+        <div class="cap"><small>Step 4</small><b>Train and bus on one screen</b><span>No more refreshing the PNR. The trip page shows both, and the timeline says exactly what happens next.</span></div>
+      </div>
+
+      <div class="st5">
+        <div class="phone"><div class="scr lk"><div class="notch"></div>
+          <div class="clk">20:01</div><div class="dte">Wednesday, 29 October</div>
+          <div class="ntf"><div class="rw"><b style="color:#FC790D">ixigo</b><span>now</span></div><b style="font-size:12.5px">Chart prepared: you're still travelling ✓</b><div style="font-size:11px;color:#444;margin-top:2px">Train stayed WL, so your backup bus is now <b>confirmed</b>. Seat 14, Thu 22:30. Train refund ₹545 in 3–7 days.</div></div>
+          <div class="ntf" style="opacity:.8"><div class="rw"><b>If the train had confirmed</b><span></span></div><div style="font-size:11px;color:#444;margin-top:2px">"Train confirmed! Your backup bus is released. Have a good trip."</div></div>
+        </div></div>
+        <div class="cap"><small>Step 5</small><b>Both outcomes end in a trip</b><span>Bad news and good news arrive in the same notification. The north star is reaching Pune, not getting a refund.</span></div>
+      </div>
+
+    </div>
+    <div class="nav2"><button type="button" id="pv" aria-label="Previous screen">←</button><button type="button" id="nx" aria-label="Next screen">→</button></div>
+    <p class="sm" style="margin-top:8px">Concept screens in ixigo's visual style, with sample data. Not ixigo's actual product.</p>
+  </div>
+</section>
+
+<section class="band flw" style="padding-top:0">
+  <div class="w">
+    <div class="card eng">
+      <h3>Behind the screens</h3>
+      <p class="sm" style="margin-top:4px">What ixigo's systems do at each step</p>
+      <div class="sys">
+        <div><b>Score the PNR</b><span>Waitlist model predicts the chance of confirmation and the route's risk.</span></div>
+        <div><b>Offer selectively</b><span>Backup shown only on peak dates, thin routes, groups and can't-miss trips.</span></div>
+        <div><b>Pool the seats</b><span>Hold seats with AbhiBus operators for expected failures, not one per user.</span></div>
+        <div><b>Release early</b><span>Odds pass 95%? Release the seat while it can still be resold.</span></div>
+        <div><b>Convert at chart</b><span>Still WL at chart: issue the bus ticket, refund the train fare.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band demo" id="demo">
+  <div class="w">
+    <div class="stn ix"><span>Try the demo</span><i>▶</i></div>
+    <h2 style="color:#fff">Book Sadgi's ticket yourself</h2>
+    <p class="lead">A clickable prototype of Backup Lock inside ixigo. Tap the highlighted buttons on the phone. <b>Try it twice:</b> once with a backup, once without, and see what chart night looks like each time.</p>
+    <div class="dg">
+      <div class="dph">
+        <div class="phone"><div class="scr" id="dscr"><div class="notch"></div>
+
+          <div class="dv on" data-s="search">
+            <div class="apph"><span>←</span><div class="bx"><b>NGP Nagpur → PUNE Pune Jn</b>30 Oct, Thu · Diwali week</div></div>
+            <div class="dates"><span>Wed 29<em>Filling fast</em></span><span class="a">Thu 30<em>Few seats</em></span><span>Fri 31<em>Filling fast</em></span></div>
+            <div class="trn">
+              <div class="nm"><span>12xx5 Pune Express</span><span>★ 4.1</span></div>
+              <div class="tm"><b>22:10</b> NGP — 15h 05m — <b>13:15</b> PUNE</div>
+              <div class="tiles">
+                <button class="tilebtn tapme" data-go="booked" aria-label="Book Sleeper class, waitlist 21"><div class="tl2 am"><div class="r1"><span>SL</span><span>₹605</span></div><div class="wl">WL 21</div><div class="sub">38% chance · Book</div></div></button>
+                <div class="tl2" style="opacity:.6"><div class="r1"><span>3A</span><span>₹1,580</span></div><div class="wl">WL 4</div><div class="sub">Confirm or 3X Refund</div></div>
+              </div>
+            </div>
+            <div class="trn" style="opacity:.5"><div class="nm"><span>11xx3 Maharashtra Exp</span><span>★ 3.8</span></div><div class="tm"><b>10:45</b> NGP — 16h 40m — <b>03:25</b> PUNE</div></div>
+          </div>
+
+          <div class="dv" data-s="booked">
+            <div class="succ"><b style="color:#238C46">✓ Booking successful</b><div style="font-size:11px;margin-top:3px">PNR 84•••••921 · Sleeper · WL 21 · ₹605</div></div>
+            <div class="succ" style="height:140px"></div>
+            <div class="dim"></div>
+            <div class="mod" style="top:110px">
+              <div class="ic">🚌</div>
+              <h4>Your ticket is waitlisted. Want a backup?</h4>
+              <p>WL 21 has a <b>38% chance</b>. On Diwali week, buses on this route usually sell out before chart night.</p>
+              <div class="opt"><div class="rw"><span>Backup bus · Thu night</span><span>₹29</span></div><div style="font-size:10.5px;color:#666;margin-top:2px">Seat held at today's price · pay the fare only if needed</div></div>
+              <div class="btns"><button class="dbtn ol" data-go="nob">Not now</button><button class="dbtn o tapme" data-go="pick">Lock my backup</button></div>
+              <div class="tip"><b>QUICK TIP</b>Train confirms? The bus is released automatically.</div>
+            </div>
+          </div>
+
+          <div class="dv" data-s="pick">
+            <div class="apph"><span>←</span><div class="bx"><b>Choose your backup bus</b>Thu 30 Oct · 1 seat</div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;padding:10px;flex:1" role="radiogroup" aria-label="Backup buses">
+              <button class="busr" role="radio" aria-checked="true" data-bus="AC Sleeper · 22:30" data-fare="1350"><div class="rw"><span>AC Sleeper · 22:30 → 10:45</span><span>₹1,350</span></div><div class="mu">Wardha Rd · 6 seats in pool · Best match</div></button>
+              <button class="busr" role="radio" aria-checked="false" data-bus="Non-AC Sleeper · 21:00" data-fare="980"><div class="rw"><span>Non-AC Sleeper · 21:00 → 09:30</span><span>₹980</span></div><div class="mu">Sitabuldi · 4 seats in pool · Cheapest</div></button>
+              <button class="busr" role="radio" aria-checked="false" data-bus="AC Seater · 23:15" data-fare="1120"><div class="rw"><span>AC Seater · 23:15 → 11:20</span><span>₹1,120</span></div><div class="mu">Ganeshpeth · 3 seats in pool</div></button>
+              <div style="font-size:10.5px;color:#555;background:#fff;border-radius:8px;padding:8px 9px">Fare charged <b>only if</b> your train stays waitlisted. Locked price won't change.</div>
+              <div class="pay" style="margin-top:auto"><div><span style="font-size:10.5px;color:#666">Pay now</span><br><b>₹29</b></div><button class="dbtn o tapme" data-go="trip">Confirm Backup Lock</button></div>
+            </div>
+          </div>
+
+          <div class="dv" data-s="trip">
+            <div class="apph"><span>←</span><div class="bx"><b>Trip details</b>NGP → PUNE · Thu 30 Oct</div></div>
+            <div class="sect"><div style="display:flex;justify-content:space-between"><span>🚆 Train · Sleeper</span><b>WL 9</b></div><div class="meter"><i style="width:57%"></i></div><div style="font-size:10.5px;color:#666;margin-top:4px">57% chance · moved 12 places</div></div>
+            <div class="sect" style="border-color:#9ED3AE;background:#F0FAF3"><div style="display:flex;justify-content:space-between"><span>🚌 Backup bus</span><b style="color:#238C46">Locked ✓</b></div><div style="font-size:10.5px;color:#555;margin-top:3px"><span class="dbus">AC Sleeper · 22:30</span> · seat 14 · ₹<span class="dfare">1,350</span></div></div>
+            <div class="sect"><ul class="tline"><li>Booked train · WL 21</li><li>Backup Lock · ₹29 paid</li><li class="p">Chart · Wed 29 Oct, 8 PM</li></ul></div>
+            <div class="ff"><b>⏩ Skip to chart night. What happens?</b><div><button class="dbtn g" data-go="cnf">Train confirms</button><button class="dbtn o tapme" data-go="wlbus">Stays waitlisted</button></div></div>
+          </div>
+
+          <div class="dv lk" data-s="cnf">
+            <div class="clk">20:01</div><div class="dte">Wednesday, 29 October</div>
+            <div class="ntf"><div class="rw"><b style="color:#FC790D">ixigo</b><span>now</span></div><b style="font-size:12.5px">Train confirmed! S4 · Berth 33 ✓</b><div style="font-size:11px;color:#444;margin-top:2px">Your backup bus has been released, so someone else can use the seat. Have a good trip, Sadgi.</div></div>
+            <div class="ff" style="margin-top:auto"><b>Result: train ✓ · cost of certainty ₹29</b><div><button class="dbtn k" data-go="search" style="grid-column:1/-1">↺ Try another path</button></div></div>
+          </div>
+
+          <div class="dv lk" data-s="wlbus">
+            <div class="clk">20:01</div><div class="dte">Wednesday, 29 October</div>
+            <div class="ntf"><div class="rw"><b style="color:#FC790D">ixigo</b><span>now</span></div><b style="font-size:12.5px">Chart prepared: you're still travelling ✓</b><div style="font-size:11px;color:#444;margin-top:2px">Train stayed WL, so your backup is <b>confirmed</b>: <span class="dbus">AC Sleeper · 22:30</span>, seat 14 at ₹<span class="dfare">1,350</span>. Train refund ₹545 in 3–7 days.</div></div>
+            <div class="ff" style="margin-top:auto"><b>Result: she still reaches Pune ✓</b><div><button class="dbtn k" data-go="search" style="grid-column:1/-1">↺ Now try without a backup</button></div></div>
+          </div>
+
+          <div class="dv" data-s="nob">
+            <div class="apph"><span>←</span><div class="bx"><b>Trip details</b>NGP → PUNE · Thu 30 Oct</div></div>
+            <div class="sect"><div style="display:flex;justify-content:space-between"><span>🚆 Train · Sleeper</span><b>WL 21</b></div><div class="meter"><i style="width:38%"></i></div><div style="font-size:10.5px;color:#666;margin-top:4px">38% chance · chart Wed 8 PM</div></div>
+            <div class="sect" style="border-style:dashed;color:#777;text-align:center;padding:16px">No backup</div>
+            <div class="ff"><b>⏩ Skip to chart night</b><div><button class="dbtn o tapme" data-go="cancel" style="grid-column:1/-1">See what happens</button></div></div>
+          </div>
+
+          <div class="dv lk" data-s="cancel">
+            <div class="clk">20:01</div><div class="dte">Wednesday, 29 October</div>
+            <div class="ntf"><div class="rw"><b>IRCTC</b><span>now</span></div><b style="font-size:12.5px">PNR 84•••••921: chart prepared</b><div style="font-size:11px;color:#444;margin-top:2px">Ticket remains waitlisted and has been cancelled. Refund ₹545 will be credited.</div></div>
+            <div class="ff" style="margin-top:auto"><b>Find a bus now?</b><div><button class="dbtn o tapme" data-go="sold" style="grid-column:1/-1">Search buses for tomorrow</button></div></div>
+          </div>
+
+          <div class="dv" data-s="sold">
+            <div class="apph"><span>←</span><div class="bx"><b>Nagpur → Pune buses</b>Thu 30 Oct · searched at 20:03</div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;padding:10px">
+              <div class="busr" style="opacity:.55;cursor:default"><div class="rw"><span>AC Sleeper · 22:30</span><span style="color:#D3261C">Sold out</span></div></div>
+              <div class="busr" style="opacity:.55;cursor:default"><div class="rw"><span>Non-AC Sleeper · 21:00</span><span style="color:#D3261C">Sold out</span></div></div>
+              <div class="busr" style="cursor:default"><div class="rw"><span>AC Seater · 23:15</span><span>₹1,840</span></div><div class="mu" style="color:#D3261C">1 seat left · price up 64%</div></div>
+            </div>
+            <div class="ff" style="margin-top:auto"><b>Result: one expensive seat, or no trip</b><div><button class="dbtn o" data-go="search" style="grid-column:1/-1">↺ Try again with Backup Lock</button></div></div>
+          </div>
+
+        </div></div>
+        <p class="sm" style="text-align:center;margin-top:10px;color:#9a988f">Prototype with sample data. Not ixigo's actual app.</p>
+      </div>
+
+      <div class="side">
+        <div class="prog" id="dprog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="say"><small id="dstep">STEP 1 · SEARCH</small><h3 id="dtitle">Book the waitlisted ticket</h3><p id="dtext">Sadgi needs to reach Pune for Diwali. Every confirmed seat is gone. Tap the <b>SL · WL 21</b> tile to book it anyway.</p></div>
+        <div class="pmn"><b>PM NOTE</b><p id="dpm">Risk is shown upfront: a % chance on the tile, so the user knows what they're buying.</p></div>
+        <p class="hint" id="dhint">tap the glowing button on the phone</p>
+        <div class="paths"><div id="pathA"><b>Path A · with backup</b>not tried yet</div><div id="pathB"><b>Path B · without</b>not tried yet</div></div>
+        <button type="button" class="rst" id="drst">↺ Restart demo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="sim">
+  <div class="w">
+    <div class="stn ix"><span>Decision engine</span><i>07</i></div>
+    <h2>Not every waitlist. <span style="color:var(--ix)">Only the ones that hurt.</span></h2>
+    <p class="lead">Off-peak, "just take a bus after the chart" works fine. So when should ixigo show the backup popup, and what should it recommend? Move the sliders to see how the decision changes with waitlist position, days left and season.</p>
+    <div class="simg">
+      <div class="card ctl">
+        <div><label for="wl">Waitlist position <output id="wlo">21</output></label><input type="range" id="wl" min="1" max="80" value="21"></div>
+        <div><label for="dy">Days until chart <output id="dyo">5</output></label><input type="range" id="dy" min="1" max="30" value="5"></div>
+        <div><label id="sl">Travel season</label><div class="seg" role="group" aria-labelledby="sl"><button type="button" id="pk" aria-pressed="true">Festival peak</button><button type="button" id="op" aria-pressed="false">Normal week</button></div></div>
+        <span class="ill">Illustrative model for this case study, not real railway data.</span>
+      </div>
+      <div class="card out2">
+        <div class="odds"><b id="pct">38%</b><div style="flex:1"><div class="sm" style="margin-bottom:8px">Chance of confirmation</div><div class="gauge"><i id="gi" style="left:38%"></i></div></div></div>
+        <div class="rec l" id="rec"><small>What ixigo recommends</small><b id="rt">Lock a backup bus now</b><p id="rp">Odds are uncertain and peak-season buses fill up before chart night.</p></div>
+        <div>
+          <div class="sm" style="display:flex;justify-content:space-between"><span>Backup bus fare as chart night approaches</span><span id="fnow">₹1,020 today</span></div>
+          <svg id="fare" role="img" aria-label="Line showing bus fares rising as chart night approaches"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3 style="font-size:28px">Expected impact on the traveller</h3>
+      <p class="sm" style="margin-top:4px">Stress from booking to departure, without and with Backup Lock. Illustrative, to be replaced with interview data.</p>
+      <svg id="emo" role="img" aria-label="Two lines: stress peaks at chart night today, but stays low with a backup"></svg>
+      <div class="ek"><span><i style="background:var(--red)"></i>Today</span><span><i style="background:var(--ix)"></i>With Backup Lock</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="test" style="background:#EFEDE6">
+  <div class="w">
+    <div class="stn"><span>Risks</span><i>08</i></div>
+    <h2>Three ways this breaks, and what fixes each</h2>
+    <div class="ob">
+      <div class="card"><span class="stamp">ADDRESSED</span><p class="q">"Why pre-book? Just take a bus after the chart."</p><h3>On a normal week, that's true.</h3><p>So the backup is only offered on peak dates, thin routes, groups and can't-miss trips. Everyone else just gets the alert. If fares and seats barely change near chart night, the seat hold is dropped.</p></div>
+      <div class="card"><span class="stamp">ADDRESSED</span><p class="q">"Train confirms. Now a bus seat sits empty."</p><h3>Pool, release early, resell.</h3><p>Hold seats for <i>expected</i> failures, not one per person. Release as soon as odds pass 95%, with hours left to resell, and offer released seats to other waitlisted travellers.</p></div>
+      <div class="card"><span class="stamp">ADDRESSED</span><p class="q">"Why would an operator sell cheap and risk a release?"</p><h3>They don't sell cheap.</h3><p>Backups are priced near the expected peak fare. Operators keep the hold fee even on release, offer a slice of seats (not the bus), and get demand forecasts to add festival buses.</p></div>
+    </div>
+    <div class="card pool">
+      <h3 style="font-size:26px">Pooling, not one seat per person</h3>
+      <p class="sm">Example: 100 waitlisted travellers on one route and date, 40% average chance of failing</p>
+      <div class="pl"><span>Naive: 1 seat each</span><div class="t"><i style="width:100%;background:var(--red)"></i></div><b>100</b></div>
+      <div class="pl"><span>Expected failures</span><div class="t"><i style="width:40%;background:var(--coach)"></i></div><b>40</b></div>
+      <div class="pl"><span>Pooled hold + buffer</span><div class="t"><i style="width:45%;background:var(--ix)"></i></div><b>45</b></div>
+      <p style="margin-top:14px;font-weight:600">~5 seats at risk instead of 60. The model's calibration is the business model.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="size">
+  <div class="w">
+    <div class="stn"><span>Sizing</span><i>09</i></div>
+    <h2>Change my assumptions. The math is on the table.</h2>
+    <p class="lead">Only the 3.39 crore is a public figure. Everything else is my assumption, so edit it and see if the bet still holds.</p>
+    <div class="szg">
+      <div class="rcpt">
+        <h3>BACKUP LOCK · FY ESTIMATE</h3>
+        <p class="sm" style="text-align:center;font-family:Inter,sans-serif;margin-bottom:10px">Illustrative</p>
+        <div class="rr"><span>Stranded passengers / yr</span><b>3.39 cr</b></div>
+        <div class="rr"><label for="at">Attach rate %</label><input id="at" type="number" min="0" max="100" step="0.5" value="5"></div>
+        <div class="rr"><label for="fe">Hold fee ₹</label><input id="fe" type="number" min="0" max="500" step="1" value="30"></div>
+        <div class="rr t"><span>Hold-fee revenue</span><b id="r1">₹5.1 cr</b></div>
+        <div class="rr"><label for="cv">Backups converted %</label><input id="cv" type="number" min="0" max="100" step="1" value="33"></div>
+        <div class="rr"><label for="bf">Avg bus fare ₹</label><input id="bf" type="number" min="0" max="5000" step="10" value="800"></div>
+        <div class="rr t"><span>Extra bus bookings</span><b id="r2">₹44.7 cr</b></div>
+      </div>
+      <div class="who3">
+        <div class="card"><span class="ic">T</span><div><h3>Traveller gets certainty</h3><p>A guaranteed way to reach the destination, decided before prices spike.</p></div></div>
+        <div class="card"><span class="ic">B</span><div><h3>Bus operator gets filled seats</h3><p>Hold fees even on release, peak-level prices, and demand it can plan extra buses around.</p></div></div>
+        <div class="card"><span class="ic" style="background:var(--ix);color:#fff;border-color:var(--ixd)">ix</span><div><h3>ixigo keeps the customer</h3><p>The stranded traveller rebooks on ixigo's own bus inventory (AbhiBus) instead of leaving the app.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ahead" style="background:#EFEDE6">
+  <div class="w">
+    <div class="stn"><span>Roadmap</span><i>10</i></div>
+    <h2>One sequenced bet, <span style="color:var(--ix)">not three features</span></h2>
+    <div class="rmap">
+      <div class="rs"><div class="sig"><i class="g"></i><i></i><i></i></div><div class="card"><small style="color:var(--grn)">P0 · Green: ship it</small><h3>Odds → Decision</h3><p>Built on ixigo and ConfirmTkt's existing waitlist data. No partners needed. A/B test deadline cards against plain percentages.</p></div></div>
+      <div class="rs"><div class="sig"><i></i><i class="a"></i><i></i></div><div class="card"><small style="color:#A06A00">P1 · Amber: pilot first</small><h3>Backup Lock</h3><p>3 routes, one festival season, AbhiBus operators first. Start with a price lock before real seat holds.</p></div></div>
+      <div class="rs"><div class="sig"><i></i><i></i><i class="r"></i></div><div class="card"><small style="color:var(--red)">P2 · Red: needs the Railways</small><h3>Smart VIKALP</h3><p>Take pilot data to IRCTC / RailOne as a policy proposal for switching trains before the chart.</p></div></div>
+    </div>
+    <div class="mx">
+      <div class="card"><small style="color:var(--ixd)">North star</small><p>Trip completion: waitlisted travellers who reach the destination within ±12h of plan</p></div>
+      <div class="card"><small style="color:var(--red)">Guardrails</small><p>Prediction calibration (Brier score); released seats left unsold under 5%; never promise a confirmation</p></div>
+      <div class="card"><small style="color:var(--coach)">Moat</small><p>Years of waitlist data plus its own bus inventory: hard for a train-only or bus-only app to copy</p></div>
+    </div>
+    <div class="vk">
+      <div class="card"><h3 style="font-size:26px">Before building: validate</h3><ol>
+        <li><b>Price tracking:</b> bus fares and seats left on Nagpur→Pune, Delhi→Patna and Mumbai→Lucknow at 30 days, 7 days and chart night for a festival date.</li>
+        <li><b>10–15 interviews</b> with people whose waitlisted ticket failed: what they did, what it cost, how it felt.</li>
+        <li><b>2–3 bus operators:</b> would they take money upfront for a seat that might be released?</li></ol></div>
+      <div class="card" style="border:2px solid var(--red)"><h3 style="font-size:26px;color:var(--red)">Kill criteria</h3><p style="color:var(--mut);margin-top:10px;font-size:15px">If fares and availability barely move near chart night, or operators refuse, drop the seat hold. Ship <b style="color:var(--ink)">Odds → Decision + a price lock</b> instead: a smaller bet on the same insight.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="fin">
+  <div class="w">
+    <div class="stub">
+      <div class="m"><h2>Built to be argued with. Tell me where it breaks.</h2><p>A self-initiated case study, not affiliated with ixigo or IRCTC.</p><div class="cta"><a class="btn" style="background:var(--ink);color:var(--sign)" href="https://www.sanskarbuilds.online">sanskarbuilds.online ↗</a><a class="btn" style="background:transparent;border-color:var(--ink)" href="https://drive.google.com/file/d/1yWMYiVT3pL6QLi8n3n_yO9CaRT3igt0w/view" target="_blank" rel="noopener">Read the PRD ↗</a></div></div>
+      <div class="s"><span>PASSENGER</span><b>Sanskar Yede</b><span>Aspiring AI PM</span><span>IIIT Nagpur · Dec 2026</span><span>STATUS: CNF ✓</span></div>
+    </div>
+    <p class="hon"><b>What's real vs illustrative.</b> Passenger counts, chart timings, refund rules and the existing ixigo add-ons come from public sources. Sadgi, the decision model, the concept screens, the stress curve and the sizing assumptions are mine, and untested until the validation above is done. This shows product thinking, not insider data.</p>
+    <p class="src">Sources: RTI data on waitlisted passengers unable to travel (FY22, FY23, FY26) as reported by PTI, NDTV, Angel One and Daily Pioneer; Railway Board chart-timing revision for journeys from 30 Dec 2025 (The Hitavada); refund and clerkage rules (South Coast Railway via DeshGujarat; IRCTC rules); VIKALP scheme (IRCTC, Business Standard); ixigo Alternate Travel Plan page and ixigo train search screens (Dec 2026); ConfirmTkt prediction accuracy claim (TNH Global).</p>
+    <div class="wm" aria-hidden="true">SANSKAR</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
